@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Школа депиляции Елены Катковой — Обучение в СПб</title>
+<meta name="description" content="Индивидуальное обучение депиляции, шугарингу и эксклюзивному гелингу в СПб. 15 лет опыта. 500+ выпускников.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+  :root { --graphite: #1a1a1a; --graphite-light: #2d2d2d; --pearl: #f5f0eb; --pearl-dark: #e8e0d8; --pink: #e8b4b8; --pink-light: #f5d5d8; --pink-dark: #c98a8f; --gold: #c9a96e; --text-primary: #1a1a1a; --text-secondary: #666; --text-light: #999; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Montserrat', sans-serif; background: var(--pearl); color: var(--text-primary); overflow-x: hidden; }
+  .nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(26,26,26,0.95); backdrop-filter: blur(20px); z-index: 1000; padding: 0 40px; }
+  .nav-inner { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 70px; }
+  .nav-logo { font-weight: 800; font-size: 1.1rem; color: var(--pearl); text-decoration: none; }
+  .nav-logo span { color: var(--pink); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: rgba(245,240,235,0.7); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--pink); }
+  .nav-cta { background: var(--pink); color: white; padding: 10px 24px; border-radius: 50px; font-size: 0.8rem; font-weight: 700; text-decoration: none; transition: all 0.3s; }
+  .nav-cta:hover { background: var(--pink-dark); transform: translateY(-2px); }
+  .nav-burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 10px; }
+  .nav-burger span { width: 24px; height: 2px; background: var(--pearl); }
+  .hero { min-height: 100vh; background: var(--graphite); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 120px 40px 80px; }
+  .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 20% 30%, rgba(232,180,184,0.08) 0%, transparent 45%), radial-gradient(circle at 80% 70%, rgba(201,169,110,0.05) 0%, transparent 40%), radial-gradient(circle at 50% 50%, rgba(232,180,184,0.03) 0%, transparent 50%); animation: bgFloat 20s ease-in-out infinite; }
+  @keyframes bgFloat { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(30px,-20px); } }
+  .hero-content { position: relative; z-index: 2; text-align: center; max-width: 800px; }
+  .hero-badge { display: inline-block; background: rgba(232,180,184,0.12); border: 1px solid rgba(232,180,184,0.25); color: var(--pink); padding: 10px 28px; border-radius: 50px; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 32px; animation: fadeInDown 1s ease; }
+  .hero h1 { font-size: clamp(2.5rem, 5.5vw, 4.5rem); font-weight: 900; color: var(--pearl); line-height: 1.05; margin-bottom: 24px; animation: fadeInUp 1s ease 0.2s both; }
+  .hero h1 .accent { color: var(--pink); position: relative; }
+  .hero h1 .accent::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 100%; height: 4px; background: var(--pink); border-radius: 2px; }
+  .hero-sub { font-size: 1.15rem; color: rgba(245,240,235,0.55); font-weight: 300; line-height: 1.7; margin-bottom: 40px; animation: fadeInUp 1s ease 0.4s both; }
+  .hero-stats { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; margin-bottom: 50px; animation: fadeInUp 1s ease 0.6s both; }
+  .hero-stat { text-align: center; }
+  .hero-stat-num { font-size: 2.5rem; font-weight: 900; color: var(--pink); line-height: 1; }
+  .hero-stat-label { font-size: 0.75rem; color: rgba(245,240,235,0.5); text-transform: uppercase; letter-spacing: 2px; margin-top: 6px; }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: fadeInUp 1s ease 0.8s both; }
+  .btn-primary { background: var(--pink); color: white; padding: 18px 40px; border-radius: 16px; font-size: 1rem; font-weight: 700; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s; display: inline-block; }
+  .btn-primary:hover { background: var(--pink-dark); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(232,180,184,0.4); }
+  .btn-secondary { background: transparent; color: var(--pearl); padding: 18px 40px; border-radius: 16px; font-size: 1rem; font-weight: 700; text-decoration: none; border: 2px solid rgba(245,240,235,0.2); cursor: pointer; transition: all 0.3s; display: inline-block; }
+  .btn-secondary:hover { border-color: var(--pink); color: var(--pink); transform: translateY(-3px); }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+  .section-tag { display: inline-block; background: var(--pink-light); color: var(--pink-dark); padding: 8px 20px; border-radius: 50px; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; }
+  .section-title { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; color: var(--graphite); margin-bottom: 16px; }
+  .section-desc { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.7; max-width: 600px; margin-bottom: 50px; }
+  .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+  .about-section { background: white; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-photo { position: relative; border-radius: 24px; overflow: hidden; min-height: 500px; background: var(--graphite); display: flex; align-items: center; justify-content: center; }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 24px; }
+  .about-photo::before { content: ''; position: absolute; bottom: -20px; right: -20px; width: 100%; height: 100%; border: 3px solid var(--pink); border-radius: 24px; z-index: -1; }
+  .about-photo-placeholder { color: var(--pearl); font-size: 1rem; text-align: center; padding: 40px; }
+  .about-text p { color: var(--text-secondary); font-size: 1rem; line-height: 1.8; margin-bottom: 20px; }
+  .about-quote { border-left: 4px solid var(--pink); padding-left: 24px; margin: 30px 0; font-style: italic; color: var(--text-secondary); font-size: 1.05rem; line-height: 1.7; }
+  .about-quote strong { display: block; margin-top: 12px; font-style: normal; color: var(--graphite); font-size: 0.9rem; }
+  .about-stats-row { display: flex; gap: 30px; margin-top: 30px; }
+  .about-stat-item { text-align: center; }
+  .about-stat-item .num { font-size: 2rem; font-weight: 900; color: var(--pink); }
+  .about-stat-item .lbl { font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+  .adv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .adv-card { background: white; border-radius: 20px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.04); transition: all 0.4s ease; }
+  .adv-card:hover { transform: translateY(-8px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .adv-card.gold { background: var(--graphite); color: var(--pearl); }
+  .adv-card.gold .adv-title { color: var(--pearl); }
+  .adv-card.gold .adv-text { color: rgba(245,240,235,0.7); }
+  .adv-icon { width: 52px; height: 52px; background: var(--pink-light); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 20px; }
+  .adv-card.gold .adv-icon { background: rgba(201,169,110,0.2); }
+  .adv-title { font-size: 1.1rem; font-weight: 700; color: var(--graphite); margin-bottom: 10px; }
+  .adv-text { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+  .services-section { background: var(--graphite); }
+  .services-section .section-tag { background: rgba(232,180,184,0.15); color: var(--pink); }
+  .services-section .section-title { color: var(--pearl); }
+  .services-section .section-desc { color: rgba(245,240,235,0.5); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+  .service-card { background: white; border-radius: 24px; overflow: hidden; transition: all 0.4s ease; }
+  .service-card:hover { transform: translateY(-12px); box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+  .service-card.featured { border: 3px solid var(--pink); transform: scale(1.02); }
+  .service-card.featured:hover { transform: translateY(-12px) scale(1.02); }
+  .service-header { padding: 32px 28px 20px; position: relative; }
+  .service-badge { display: inline-block; padding: 5px 14px; border-radius: 50px; font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px; }
+  .badge-green { background: #e8f5e9; color: #2e7d32; }
+  .badge-pink { background: var(--pink-light); color: var(--pink-dark); }
+  .badge-dark { background: var(--graphite); color: var(--pearl); }
+  .service-name { font-size: 1.4rem; font-weight: 800; color: var(--graphite); margin-bottom: 6px; }
+  .service-sub { font-size: 0.85rem; color: var(--text-secondary); }
+  .service-price-row { padding: 0 28px 20px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .service-price { font-size: 2rem; font-weight: 900; color: var(--graphite); }
+  .service-price span { font-size: 0.9rem; font-weight: 500; color: var(--text-light); }
+  .service-duration { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 0.8rem; color: var(--text-secondary); background: var(--pearl); padding: 5px 12px; border-radius: 50px; }
+  .service-list { padding: 24px 28px; list-style: none; }
+  .service-list li { padding: 8px 0; font-size: 0.85rem; color: var(--text-secondary); display: flex; align-items: flex-start; gap: 8px; }
+  .service-list li::before { content: '✓'; color: var(--pink-dark); font-weight: 700; flex-shrink: 0; }
+  .service-btn { display: block; margin: 0 28px 28px; padding: 14px; border-radius: 14px; text-align: center; font-weight: 700; font-size: 0.9rem; text-decoration: none; transition: all 0.3s; border: none; cursor: pointer; font-family: 'Montserrat', sans-serif; }
+  .btn-light { background: var(--pearl); color: var(--graphite); }
+  .btn-light:hover { background: var(--pearl-dark); }
+  .btn-pink { background: var(--pink); color: white; }
+  .btn-pink:hover { background: var(--pink-dark); }
+  .btn-dark { background: var(--graphite); color: var(--pearl); }
+  .btn-dark:hover { background: var(--graphite-light); }
+  .featured-ribbon { position: absolute; top: 20px; right: -35px; background: var(--pink); color: white; padding: 6px 40px; font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; transform: rotate(45deg); }
+  .calc-section { background: linear-gradient(135deg, var(--graphite) 0%, #2d2d2d 100%); padding: 100px 40px; }
+  .calc-container { max-width: 900px; margin: 0 auto; }
+  .calc-section .section-tag { background: rgba(232,180,184,0.15); color: var(--pink); }
+  .calc-section .section-title { color: var(--pearl); text-align: center; }
+  .calc-section .section-desc { color: rgba(245,240,235,0.5); text-align: center; margin: 0 auto 50px; }
+  .calc-box { background: white; border-radius: 24px; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .calc-options h3 { font-size: 1.1rem; font-weight: 700; color: var(--graphite); margin-bottom: 20px; }
+  .calc-option { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 2px solid var(--pearl-dark); border-radius: 14px; margin-bottom: 12px; cursor: pointer; transition: all 0.3s; background: white; }
+  .calc-option:hover { border-color: var(--pink); }
+  .calc-option.selected { border-color: var(--pink); background: var(--pink-light); }
+  .calc-option input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--pink-dark); cursor: pointer; }
+  .calc-option-info { flex: 1; }
+  .calc-option-name { font-weight: 600; font-size: 0.95rem; color: var(--graphite); }
+  .calc-option-price { font-size: 0.85rem; color: var(--text-secondary); }
+  .calc-result { background: var(--pearl); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
+  .calc-result h3 { font-size: 1.1rem; font-weight: 700; color: var(--graphite); margin-bottom: 20px; }
+  .calc-result-list { list-style: none; margin-bottom: 20px; }
+  .calc-result-list li { display: flex; justify-content: space-between; padding: 8px 0; font-size: 0.9rem; color: var(--text-secondary); border-bottom: 1px solid rgba(0,0,0,0.05); }
+  .calc-result-list li.total { font-weight: 800; font-size: 1.2rem; color: var(--graphite); border-bottom: none; margin-top: 10px; padding-top: 15px; border-top: 2px solid var(--pink); }
+  .calc-discount { background: var(--pink-light); color: var(--pink-dark); padding: 12px 16px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; display: none; }
+  .calc-discount.show { display: block; }
+  .calc-btn { background: var(--pink); color: white; padding: 16px; border: none; border-radius: 14px; font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; width: 100%; }
+  .calc-btn:hover { background: var(--pink-dark); transform: translateY(-2px); }
+  .cta-section { background: var(--graphite); padding: 100px 40px; text-align: center; position: relative; overflow: hidden; }
+  .cta-section::before { content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(232,180,184,0.06) 0%, transparent 60%); }
+  .cta-content { position: relative; z-index: 2; max-width: 600px; margin: 0 auto; }
+  .cta-title { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; color: var(--pearl); margin-bottom: 16px; }
+  .cta-text { color: rgba(245,240,235,0.6); font-size: 1.05rem; line-height: 1.7; margin-bottom: 40px; }
+  .form-section { background: white; padding: 100px 40px; }
+  .form-container { max-width: 600px; margin: 0 auto; }
+  .form-grid { display: grid; gap: 20px; }
+  .form-group { display: flex; flex-direction: column; }
+  .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--graphite); margin-bottom: 8px; }
+  .form-group input, .form-group select, .form-group textarea { padding: 14px 18px; border: 2px solid var(--pearl-dark); border-radius: 14px; font-family: 'Montserrat', sans-serif; font-size: 0.95rem; outline: none; transition: all 0.3s; background: white; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--pink); box-shadow: 0 0 0 4px rgba(232,180,184,0.15); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit { background: var(--pink); color: white; padding: 18px; border: none; border-radius: 14px; font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-top: 10px; }
+  .form-submit:hover { background: var(--pink-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,180,184,0.4); }
+  .footer { background: var(--graphite); padding: 60px 40px 30px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+  .footer-brand { font-weight: 800; font-size: 1.3rem; color: var(--pearl); margin-bottom: 16px; }
+  .footer-brand span { color: var(--pink); }
+  .footer-text { color: rgba(245,240,235,0.5); font-size: 0.9rem; line-height: 1.7; }
+  .footer-title { font-size: 0.85rem; font-weight: 700; color: var(--pearl); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 12px; }
+  .footer-links a { color: rgba(245,240,235,0.5); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--pink); }
+  .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; color: rgba(245,240,235,0.3); font-size: 0.8rem; }
+  @media (max-width: 900px) { .nav-links { display: none; } .nav-burger { display: flex; } .about-grid { grid-template-columns: 1fr; } .about-photo { min-height: 350px; } .calc-box { grid-template-columns: 1fr; } .footer-inner { grid-template-columns: 1fr; text-align: center; } .hero-stats { gap: 24px; } .section { padding: 60px 24px; } }
+  .mobile-menu { display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--graphite); padding: 20px 40px; z-index: 999; border-top: 1px solid rgba(255,255,255,0.05); }
+  .mobile-menu.active { display: block; }
+  .mobile-menu a { display: block; color: var(--pearl); text-decoration: none; padding: 12px 0; font-size: 1rem; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .mobile-menu a:hover { color: var(--pink); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Елена <span>Каткова</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">О школе</a></li>
+      <li><a href="#advantages">Преимущества</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#calculator">Калькулятор</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+    <a href="#form" class="nav-cta">Записаться</a>
+    <div class="nav-burger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">О школе</a>
+  <a href="#advantages" onclick="toggleMenu()">Преимущества</a>
+  <a href="#services" onclick="toggleMenu()">Услуги</a>
+  <a href="#calculator" onclick="toggleMenu()">Калькулятор</a>
+  <a href="#form" onclick="toggleMenu()">Записаться</a>
+</div>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Школа депиляции в Санкт-Петербурге</div>
+    <h1>Станьте мастером<br><span class="accent">за 1 день</span></h1>
+    <p class="hero-sub">Индивидуальное обучение депиляции, шугарингу и эксклюзивному гелингу. 15 лет опыта. 500+ выпускников. Гарантированное трудоустройство.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">15+</div><div class="hero-stat-label">лет опыта</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">500+</div><div class="hero-stat-label">выпускников</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">1-2</div><div class="hero-stat-label">чел в группе</div></div>
+    </div>
+    <div class="hero-btns">
+      <a href="#form" class="btn-primary">Записаться на курс</a>
+      <a href="#services" class="btn-secondary">Смотреть услуги</a>
+    </div>
+  </div>
+</section>
+
+<section class="section about-section" id="about">
+  <div class="about-grid">
+    <div class="about-photo reveal">
+      <!-- ЗАГРУЗИТЕ ФОТО ЕЛЕНЫ НА ХОСТИНГ И ВСТАВЬТЕ ССЫЛКУ -->
+      <div class="about-photo-placeholder">
+        📷 Загрузите фото Елены Катковой<br>
+        <small>Замените этот блок на &lt;img src="ссылка-на-фото"&gt;</small>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-tag">О школе</div>
+      <h2 class="section-title">Не курсы — а наставничество</h2>
+      <p>Мы не верим в массовое обучение. Группы по 10 человек, где преподаватель физически не может уделить внимание каждому — это не про нас.</p>
+      <p>Наш формат — один на один или пара учеников. Весь день посвящён только вам. Теория, постановка руки, отработка всех зон на моделях. Уходите с реальным навыком.</p>
+      <div class="about-quote">
+        "Я учу так, как учила бы себя. Каждая деталь важна, каждая ошибка разбирается, каждый ученик получает максимум."
+        <strong>— Елена Каткова</strong>
+      </div>
+      <div class="about-stats-row">
+        <div class="about-stat-item"><div class="num">15+</div><div class="lbl">лет опыта</div></div>
+        <div class="about-stat-item"><div class="num">500+</div><div class="lbl">учеников</div></div>
+        <div class="about-stat-item"><div class="num">100%</div><div class="lbl">практика</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="advantages">
+  <div class="reveal">
+    <div class="section-tag">Почему мы</div>
+    <h2 class="section-title">7 конкурентных преимуществ</h2>
+    <p class="section-desc">То, что вы не найдёте ни в одной другой школе Санкт-Петербурга</p>
+  </div>
+  <div class="adv-grid">
+    <div class="adv-card reveal"><div class="adv-icon">👩‍🏫</div><h3 class="adv-title">Индивидуальный наставник</h3><p class="adv-text">Только вы и преподаватель. Никаких групп по 10 человек. Весь день — только для вас.</p></div>
+    <div class="adv-card reveal"><div class="adv-icon">⚡</div><h3 class="adv-title">Результат за 1 день</h3><p class="adv-text">Интенсивный формат. Теория + практика на моделях. Уходите с навыком, а не с теорией.</p></div>
+    <div class="adv-card reveal"><div class="adv-icon">🏆</div><h3 class="adv-title">15 лет опыта</h3><p class="adv-text">Реальные кейсы, лайфхаки и секреты, выработанные годами практики. Опыт, который не купить.</p></div>
+    <div class="adv-card gold reveal"><div class="adv-icon">✨</div><h3 class="adv-title">Гелинг — эксклюзив</h3><p class="adv-text">Единственная школа в СПб с этой революционной технологией. Без боли, без раздражения, без вросших волос.</p></div>
+    <div class="adv-card reveal"><div class="adv-icon">🤝</div><h3 class="adv-title">Поддержка навсегда</h3><p class="adv-text">Закрытый чат, разбор сложных случаев, помощь с материалами. Вы не останетесь один.</p></div>
+    <div class="adv-card reveal"><div class="adv-icon">💼</div><h3 class="adv-title">Гарантированное трудоустройство</h3><p class="adv-text">База проверенных работодателей СПб, которые хотят именно наших учениц. Помогаем с первым местом работы.</p></div>
+    <div class="adv-card reveal"><div class="adv-icon">💎</div><h3 class="adv-title">Мужская депиляция</h3><p class="adv-text">Редкая высокооплачиваемая ниша. Высокий чек, мало конкуренции, растущий спрос.</p></div>
+  </div>
+</section>
+
+<section class="section services-section" id="services">
+  <div class="reveal">
+    <div class="section-tag">Услуги</div>
+    <h2 class="section-title">Три пути к мастерству</h2>
+    <p class="section-desc">Выберите программу, которая соответствует вашим целям</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-header"><div class="service-badge badge-green">Старт</div><h3 class="service-name">Базовый мастер</h3><p class="service-sub">Идеально для новичков</p></div>
+      <div class="service-price-row"><div class="service-price">15 000 <span>₽</span></div><div class="service-duration">⏱ 1 день • 1-2 чел</div></div>
+      <ul class="service-list">
+        <li>1 техника на выбор: шугаринг, воск или гелинг</li>
+        <li>Теория: анатомия, типы волос, противопоказания</li>
+        <li>Постановка руки и отработка всех зон на моделях</li>
+        <li>Разбор материалов и инструментов</li>
+        <li>Сертификат + поддержка 1 месяц</li>
+      </ul>
+      <a href="#form" class="service-btn btn-light">Выбрать курс</a>
+    </div>
+    <div class="service-card featured reveal">
+      <div class="featured-ribbon">Популярный</div>
+      <div class="service-header"><div class="service-badge badge-pink">Профи</div><h3 class="service-name">Универсальный мастер</h3><p class="service-sub">Полный арсенал техник</p></div>
+      <div class="service-price-row"><div class="service-price">25 000 <span>₽</span></div><div class="service-duration">⏱ 1 день • 1-2 чел</div></div>
+      <ul class="service-list">
+        <li>5 техник: шугаринг, воск, гелинг, комбинированная, лазер</li>
+        <li>Психология работы с клиентом</li>
+        <li>Постановка руки и отработка всех зон на моделях</li>
+        <li>Построение клиентской базы</li>
+        <li>Сертификат + поддержка 3 месяца</li>
+        <li>Скидка 20% на следующий курс</li>
+      </ul>
+      <a href="#form" class="service-btn btn-pink">Выбрать курс</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-header"><div class="service-badge badge-dark">Эксперт</div><h3 class="service-name">Мастер-эксперт</h3><p class="service-sub">Максимум навыков</p></div>
+      <div class="service-price-row"><div class="service-price">45 000 <span>₽</span></div><div class="service-duration">⏱ 2 дня • 1-2 чел</div></div>
+      <ul class="service-list">
+        <li>Всё из пакета "Профи"</li>
+        <li>Лазерная эпиляция + мужская депиляция</li>
+        <li>Бизнес-часть: цены, маркетинг, Instagram</li>
+        <li>Помощь в открытии кабинета</li>
+        <li>Поддержка 6 месяцев + консультация 2 часа</li>
+      </ul>
+      <a href="#form" class="service-btn btn-dark">Выбрать курс</a>
+    </div>
+  </div>
+</section>
+
+<section class="calc-section" id="calculator">
+  <div class="calc-container reveal">
+    <div style="text-align:center;margin-bottom:40px;">
+      <div class="section-tag">Калькулятор</div>
+      <h2 class="section-title">Рассчитайте стоимость обучения</h2>
+      <p class="section-desc">Выберите курсы и дополнительные опции — увидите итоговую цену со скидкой</p>
+    </div>
+    <div class="calc-box">
+      <div class="calc-options">
+        <h3>📚 Основные курсы</h3>
+        <label class="calc-option" data-price="15000" data-name="Базовый мастер"><input type="radio" name="main-course" value="15000" onchange="updateCalc()"><div class="calc-option-info"><div class="calc-option-name">Базовый мастер</div><div class="calc-option-price">15 000 ₽</div></div></label>
+        <label class="calc-option selected" data-price="25000" data-name="Универсальный мастер"><input type="radio" name="main-course" value="25000" checked onchange="updateCalc()"><div class="calc-option-info"><div class="calc-option-name">Универсальный мастер</div><div class="calc-option-price">25 000 ₽</div></div></label>
+        <label class="calc-option" data-price="45000" data-name="Мастер-эксперт"><input type="radio" name="main-course" value="45000" onchange="updateCalc()"><div class="calc-option-info"><div class="calc-option-name">Мастер-эксперт</div><div class="calc-option-price">45 000 ₽</div></div></label>
+        <h3 style="margin-top:24px;">➕ Дополнительно</h3>
+        <label class="calc-option" data-price="15000" data-name="Гелинг (отдельно)"><input type="checkbox" value="15000" onchange="updateCalc()"><div class="calc-option-info"><div class="calc-option-name">Гелинг — отдельный курс</div><div class="calc-option-price">+15 000 ₽</div></div></label>
+        <label class="calc-option" data-price="15000" data-name="Лазерная эпиляция"><input type="checkbox" value="15000" onchange="updateCalc()"><div class="calc-option-info"><div class="calc-option-name">Лазерная эпиляция</div><div class="calc-option-price">+15 000 ₽</div></div></label>
+        <label class="calc-option" data-price="25000" data-name="Мужская депиляция"><input type="checkbox" value="25000" onchange="updateCalc()"><div class="calc-option-info"><div class="calc-option-name">Мужская депиляция</div><div class="calc-option-price">+25 000 ₽</div></div></label>
+      </div>
+      <div class="calc-result">
+        <h3>🧾 Ваш выбор</h3>
+        <ul class="calc-result-list" id="calcList"><li><span>Универсальный мастер</span><span>25 000 ₽</span></li><li class="total"><span>Итого</span><span id="calcTotal">25 000 ₽</span></li></ul>
+        <div class="calc-discount" id="calcDiscount">💝 Скидка 10% при записи сегодня: <strong id="discountAmount">—</strong></div>
+        <button class="calc-btn" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">Записаться на эту программу</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="cta-content reveal">
+    <h2 class="cta-title">Не откладывайте мечту на потом</h2>
+    <p class="cta-text">Запишитесь на бесплатную консультацию. Мы подберём программу под ваши цели и ответим на все вопросы.</p>
+    <a href="#form" class="btn-primary" style="font-size:1.1rem;padding:20px 50px;">Получить консультацию</a>
+  </div>
+</section>
+
+<section class="section form-section" id="form">
+  <div class="form-container reveal">
+    <div style="text-align:center;margin-bottom:40px;">
+      <div class="section-tag">Запись</div>
+      <h2 class="section-title">Оставьте заявку</h2>
+      <p class="section-desc" style="margin:0 auto;">Мы свяжемся с вами в течение часа и подберём идеальную программу</p>
+    </div>
+    <form class="form-grid" onsubmit="event.preventDefault(); alert('Заявка отправлена! Мы свяжемся с вами в ближайшее время.');">
+      <div class="form-group"><label>Ваше имя</label><input type="text" placeholder="Как к вам обращаться?" required></div>
+      <div class="form-group"><label>Телефон</label><input type="tel" placeholder="+7 (___) ___-__-__" required></div>
+      <div class="form-group">
+        <label>Интересующий курс</label>
+        <select required>
+          <option value="">Выберите программу</option>
+          <option value="basic">Базовый мастер — 15 000 ₽</option>
+          <option value="pro">Универсальный мастер — 25 000 ₽</option>
+          <option value="expert">Мастер-эксперт — 45 000 ₽</option>
+          <option value="geling">Гелинг — 15 000 ₽</option>
+          <option value="laser">Лазерная эпиляция — 15 000 ₽</option>
+          <option value="men">Мужская депиляция — 25 000 ₽</option>
+          <option value="consult">Нужна консультация</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Комментарий</label><textarea placeholder="Расскажите о вашем опыте или задайте вопрос..."></textarea></div>
+      <button type="submit" class="form-submit">Отправить заявку</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div><div class="footer-brand">Елена <span>Каткова</span></div><p class="footer-text">Школа депиляции в Санкт-Петербурге. Индивидуальное обучение с гарантией результата и трудоустройством.</p></div>
+    <div><div class="footer-title">Навигация</div><ul class="footer-links"><li><a href="#about">О школе</a></li><li><a href="#advantages">Преимущества</a></li><li><a href="#services">Услуги</a></li><li><a href="#calculator">Калькулятор</a></li><li><a href="#form">Записаться</a></li></ul></div>
+    <div><div class="footer-title">Контакты</div><ul class="footer-links"><li><a href="#">Санкт-Петербург</a></li><li><a href="#">Индивидуальное обучение</a></li><li><a href="#form">Оставить заявку</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">© 2026 Школа депиляции Елены Катковой. Все права защищены.</div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); }); }, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+window.addEventListener('scroll', () => { const nav = document.querySelector('.nav'); if (window.scrollY > 50) { nav.style.background = 'rgba(26,26,26,0.98)'; } else { nav.style.background = 'rgba(26,26,26,0.95)'; } });
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('active'); }
+function updateCalc() {
+  const radios = document.querySelectorAll('input[name="main-course"]');
+  const checkboxes = document.querySelectorAll('.calc-options input[type="checkbox"]');
+  const labels = document.querySelectorAll('.calc-option');
+  let total = 0; let items = [];
+  labels.forEach(label => { const radio = label.querySelector('input[type="radio"]'); if (radio && radio.checked) { label.classList.add('selected'); total += parseInt(radio.value); items.push({ name: label.dataset.name, price: parseInt(radio.value) }); } else if (radio) { label.classList.remove('selected'); } });
+  checkboxes.forEach(cb => { const label = cb.closest('.calc-option'); if (cb.checked) { label.classList.add('selected'); total += parseInt(cb.value); items.push({ name: label.dataset.name, price: parseInt(cb.value) }); } else { label.classList.remove('selected'); } });
+  const list = document.getElementById('calcList'); let html = '';
+  items.forEach(item => { html += `<li><span>${item.name}</span><span>${item.price.toLocaleString('ru-RU')} ₽</span></li>`; });
+  const discountEl = document.getElementById('calcDiscount'); const discountAmountEl = document.getElementById('discountAmount'); let discount = 0;
+  if (items.length >= 2) { discount = Math.round(total * 0.1); discountEl.classList.add('show'); discountAmountEl.textContent = `−${discount.toLocaleString('ru-RU')} ₽`; } else { discountEl.classList.remove('show'); }
+  const finalTotal = total - discount;
+  html += `<li class="total"><span>Итого</span><span id="calcTotal">${finalTotal.toLocaleString('ru-RU')} ₽</span></li>`;
+  list.innerHTML = html;
+}
+updateCalc();
+</script>
+
+</body>
+</html>
